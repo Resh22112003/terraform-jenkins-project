@@ -30,10 +30,10 @@ pipeline {
         }
     }
 }
-		stage('Terraform Apply') {
+		stage('Terraform Destroy') {
     steps {
         dir('terraform') {
-            sh 'terraform apply -auto-approve -var="environment=dev"'
+            sh 'terraform destroy -auto-approve -var="environment=dev"'
         }
     }
 }
